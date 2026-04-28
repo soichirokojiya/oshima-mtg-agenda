@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大島 運営方針MTG — VILLA MINAWA × THE THERM</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --ink:#1c2a3a; --sub:#5a6478;
+    --accent:#3b7a8a; --accent2:#a8a165;
+    --accent-text:#2c5e6c;
+    --accent2-text:#7d7848;
+    --card:#ffffff; --line:rgba(28,42,58,.09); --soft:#ece6da;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow:hidden;font-feature-settings:"palt"}
+
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(59,122,138,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(168,161,101,.12), transparent 60%),
+    linear-gradient(180deg,#fbf8f3 0%, #f6f3ee 100%);
+    opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease, transform .45s ease, visibility 0s linear .45s;overflow-y:auto}
+  .slide.active{opacity:1;visibility:visible;transform:translateX(0);transition:opacity .45s ease, transform .45s ease, visibility 0s}
+  .slide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  .num{position:absolute;top:24px;right:32px;font-size:12px;color:var(--sub);letter-spacing:.15em;font-weight:500}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--accent-text);background:rgba(44,94,108,.08);border:1px solid rgba(44,94,108,.28);padding:5px 14px;border-radius:999px;margin-bottom:14px;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(30px,4.2vw,56px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px;line-height:1.25;color:var(--ink)}
+  h2{font-size:clamp(24px,2.8vw,38px);font-weight:800;margin-bottom:18px;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+  h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--accent-text);letter-spacing:.01em}
+  p{color:#3c4d66;font-size:15px;margin-bottom:10px}
+  .lead{font-size:18px;color:#1f3553;margin-bottom:6px;line-height:1.7}
+  .sub{color:var(--sub);font-size:13px}
+
+  .grid{display:grid;gap:16px;margin-top:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(28,42,58,.03),0 8px 24px rgba(28,42,58,.05)}
+  .card p{font-size:13.5px;margin-bottom:0;line-height:1.7}
+  .card.accented{border-top:3px solid var(--accent)}
+  .card.accented2{border-top:3px solid var(--accent2)}
+  .big{font-size:34px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+
+  ul{list-style:none;padding:0}
+  ul li{position:relative;padding-left:20px;margin-bottom:8px;color:#3c4d66;font-size:14px;line-height:1.7}
+  ul li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+
+  .one-liner{font-size:clamp(24px,3vw,38px);font-weight:800;margin:22px 0;line-height:1.4;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover .meta{display:flex;gap:36px;margin-top:32px;color:var(--sub);font-size:13px;flex-wrap:wrap}
+  .cover .meta div strong{display:block;color:var(--ink);font-size:15px;margin-top:4px}
+
+  .flow{display:flex;align-items:stretch;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .flow .box{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(28,42,58,.04);font-size:12.5px;font-weight:600}
+  .flow .box .when{font-size:10px;color:var(--accent-text);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:4px;display:block}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent-text);font-size:18px;font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(28,42,58,.04)}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--soft)}
+  tr:last-child td{border-bottom:none}
+  td strong{color:var(--accent-text)}
+  tr.highlight td{background:rgba(59,122,138,.08)}
+
+  .quote{border-left:3px solid var(--accent);padding:10px 0 10px 18px;margin:14px 0;color:#3c4d66;font-size:14px;background:linear-gradient(90deg,rgba(59,122,138,.05),transparent);line-height:1.75}
+  .quote em{color:var(--accent-text);font-style:normal;font-weight:600}
+  .footer-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub);font-size:12px}
+
+  .principle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 2px 8px rgba(28,42,58,.04)}
+  .principle .n{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .principle .body{flex:1}
+  .principle strong{color:var(--ink);font-size:14.5px;display:block;margin-bottom:4px}
+  .principle span{color:#3c4d66;font-size:13px;line-height:1.65}
+
+  .role-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(28,42,58,.04);position:relative}
+  .role-box.role-pre{border-top:3px solid var(--accent)}
+  .role-box.role-pier{border-top:3px solid var(--accent2)}
+  .role-box.role-room{border-top:3px solid var(--accent)}
+  .role-box .role-tag{font-size:10px;color:var(--accent-text);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:6px;display:block}
+  .role-box .role-title{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:10px}
+  .role-box ul li{font-size:12.5px;margin-bottom:6px}
+
+  .callout{display:flex;align-items:flex-start;gap:14px;margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,#ffffff,#ece6da);border:1.5px solid var(--accent);border-radius:12px;box-shadow:0 6px 18px rgba(59,122,138,.12)}
+  .callout .ci{font-size:20px;line-height:1}
+  .callout .ct{font-size:14px;color:var(--ink);line-height:1.65}
+  .callout .ct strong{color:var(--accent-text);font-weight:800}
+
+  .msg-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;box-shadow:0 2px 8px rgba(28,42,58,.04)}
+  .msg-card .from{font-size:11px;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .msg-card .body{font-size:13.5px;color:#2a3b54;line-height:1.75;white-space:pre-line}
+
+  /* nav */
+  .nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 18px;z-index:100;box-shadow:0 12px 40px rgba(28,42,58,.15)}
+  .nav button{background:transparent;border:none;color:var(--ink);cursor:pointer;font-size:16px;padding:8px 14px;border-radius:999px;transition:all .2s;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .nav button:hover{background:var(--soft);color:var(--accent-text)}
+  .nav .counter{font-size:13px;color:var(--ink);padding:0 14px;min-width:68px;text-align:center;letter-spacing:.05em;font-weight:700;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+  .side-arrow{position:fixed;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(28,42,58,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:100;color:var(--accent-text);font-size:26px;font-weight:700;transition:all .25s;user-select:none}
+  .side-arrow:hover{background:var(--accent-text);color:#fff;box-shadow:0 12px 32px rgba(44,94,108,.4);transform:translateY(-50%) scale(1.08)}
+  .side-arrow.left{left:28px}
+  .side-arrow.right{right:28px}
+  .side-arrow[disabled]{opacity:.3;pointer-events:none}
+
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:101;transition:width .4s ease;box-shadow:0 2px 8px rgba(59,122,138,.35)}
+
+  .help-overlay{position:fixed;inset:0;background:rgba(28,42,58,.6);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .help-overlay.show{opacity:1;pointer-events:auto}
+  .help-overlay .help-card{background:#fff;border-radius:20px;padding:36px 44px;max-width:460px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  .help-overlay h3{font-size:20px;color:var(--ink);margin-bottom:18px}
+  .help-overlay .keys{display:flex;gap:14px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+  .help-overlay kbd{display:inline-block;padding:8px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+  .help-overlay button{margin-top:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:12px 32px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(59,122,138,.35)}
+
+  @media (max-width:768px){
+    .side-arrow{width:44px;height:44px;font-size:20px}
+    .side-arrow.left{left:12px} .side-arrow.right{right:12px}
+    .slide{padding:5vh 5vw}
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .flow{flex-direction:column}
+    .flow .arrow{transform:rotate(90deg);justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+<!-- 01 Cover -->
+<section class="slide cover active">
+  <div class="num">01</div>
+  <span class="tag">Meeting · 2026.04.28</span>
+  <h1>大島 運営方針MTG</h1>
+  <p class="lead" style="color:var(--sub);font-size:15px">VILLA MINAWA × THE THERM / セルフオペレーション設計</p>
+  <div class="one-liner">「無人の宿」ではなく、<br>「見えない接客が行き届いた宿」へ。</div>
+  <p class="lead">運営方針の現状整理、顧客窓口の移管、プラン内容、そして<br>予約からチェックアウトまでのセルフオペレーション設計を議論します。</p>
+  <div class="meta">
+    <div>本日の論点<strong>運営 / 移管 / プラン / セルフ運用</strong></div>
+    <div>移管開始<strong>2026年6月頃〜</strong></div>
+    <div>テスト対象<strong>THE THERM が先行</strong></div>
+  </div>
+</section>
+
+<!-- 02 Agenda Summary -->
+<section class="slide">
+  <div class="num">02</div>
+  <span class="tag">Agenda</span>
+  <h2>本日の議題は3つ。</h2>
+  <p class="lead">運営の現状整理 → 体制の移管 → セルフオペレーション設計。</p>
+  <div class="grid g3">
+    <div class="card accented">
+      <h3>① 各施設の運営方針</h3>
+      <p><strong>VILLA MINAWA</strong>は現状維持。<strong>THE THERM</strong>はセルフオペレーションをテストしつつ、MINAWA同様の運用も並行する。</p>
+    </div>
+    <div class="card accented">
+      <h3>② 顧客窓口の移管</h3>
+      <p>MINAWA + THERM の最初の顧客窓口対応・予約管理を<strong>吉岡さん</strong>に移管。<strong>2026年6月頃〜</strong>段階的に。</p>
+    </div>
+    <div class="card accented">
+      <h3>③ プランとセルフ運用</h3>
+      <p>朝食付き / BBQ付き / トリートメント等のオプションを整理。BBQの提供方法を要検討。THERMからセルフ運用を開始。</p>
+    </div>
+  </div>
+  <div class="footer-line">セルフオペレーション設計は、後半スライド (06〜) で予約〜チェックアウトの流れに沿って詳述します。</div>
+</section>
+
+<!-- 03 Facility Policy -->
+<section class="slide">
+  <div class="num">03</div>
+  <span class="tag">議題① 各施設の運営方針</span>
+  <h2>MINAWA は維持、THERM はテスト。</h2>
+  <p class="lead">2施設で運営スタンスを分け、THERMをセルフ化の実験場として位置づけます。</p>
+  <table>
+    <thead>
+      <tr><th>施設</th><th>方針</th><th>狙い</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>VILLA MINAWA</strong></td>
+        <td>基本的に<strong>現状維持</strong></td>
+        <td>既存の体験品質を崩さず、安定運用を優先する。</td>
+      </tr>
+      <tr class="highlight">
+        <td><strong>THE THERM</strong></td>
+        <td><strong>セルフオペレーションをテスト</strong><br>+ MINAWA同様のオペレーションも並行</td>
+        <td>運用を仕組み化し、再現性のある「見えない接客」を設計。学びをMINAWAにも逆輸入。</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <div class="ci">▸</div>
+    <div class="ct">THERMは<strong>「見えない接客」の試運転場</strong>。THERMで成立した型を、MINAWAへ段階的に展開していく方針です。</div>
+  </div>
+</section>
+
+<!-- 04 Window Transition -->
+<section class="slide">
+  <div class="num">04</div>
+  <span class="tag">議題② 顧客窓口の移管</span>
+  <h2>予約管理と最初の窓口を、吉岡さんへ。</h2>
+  <p class="lead">MINAWA + THERM の<strong>予約管理</strong>と<strong>最初の顧客窓口対応</strong>を吉岡さんに移管。<strong>2026年6月頃</strong>から段階的に進めます。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>移管する範囲</h3>
+      <ul>
+        <li>予約管理（チャネル横断の確認・調整）</li>
+        <li>最初の顧客窓口対応（問い合わせの一次受け）</li>
+        <li>MINAWA / THERM の両施設をカバー</li>
+      </ul>
+    </div>
+    <div class="card accented2">
+      <h3>移管スケジュール</h3>
+      <ul>
+        <li><strong>6月頃〜</strong>：移管作業を開始</li>
+        <li>初期は伴走、徐々にオーナーシップを移す</li>
+        <li>セルフオペレーションのテンプレ完成と並行</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="ci">▸</div>
+    <div class="ct">移管成功の鍵は、<strong>窓口を一本化しテンプレを揃えておくこと</strong>。後半スライドの「連絡窓口の一本化」「タイミング固定」が、そのまま引き継ぎ資料になります。</div>
+  </div>
+</section>
+
+<!-- 05 Plan -->
+<section class="slide">
+  <div class="num">05</div>
+  <span class="tag">議題③ プラン内容</span>
+  <h2>朝食付き＋BBQ付き＋オプション。</h2>
+  <p class="lead">基本構成は朝食 / BBQ / トリートメント等のオプション。<strong>BBQの提供方法</strong>を本日決めたい論点です。</p>
+  <div class="grid g3">
+    <div class="card accented"><h3>朝食付きプラン</h3><p>滞在体験のベースライン。提供形態（食材セット / 完成品 / セミセルフ）の方針を整える。</p></div>
+    <div class="card accented"><h3>BBQ付きプラン</h3><p>夕食シーンの主役。<strong>食材調達・セット・後片付け</strong>をどう設計するかが論点。</p></div>
+    <div class="card accented2"><h3>オプション</h3><p>トリートメント等のアドオン。THERMの強みを活かしたアップセル設計の余地あり。</p></div>
+  </div>
+  <h3 style="margin-top:24px">BBQをどう用意する？ — 検討の論点</h3>
+  <table>
+    <thead><tr><th>論点</th><th>選択肢の方向性</th></tr></thead>
+    <tbody>
+      <tr><td><strong>食材手配</strong></td><td>島内調達 / 事前手配 / 提携業者からのデリバリー</td></tr>
+      <tr><td><strong>セット・着火</strong></td><td>セルフ / 着火までスタッフ / 完全セット済み</td></tr>
+      <tr><td><strong>後片付け</strong></td><td>セルフ片付け / 翌日清掃で巻き取り / 別料金オプション</td></tr>
+      <tr><td><strong>悪天候対応</strong></td><td>振替 / 室内BBQ / キャンセル運用</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 06 Self-ops Vision -->
+<section class="slide">
+  <div class="num">06</div>
+  <span class="tag">セルフオペレーション設計</span>
+  <h2>目指すのは、放置されない無人運用。</h2>
+  <p class="lead">スタッフ対応を減らす「無人化」が目的ではありません。お客様が放置されたと感じることなく、<br><strong>必要なタイミングで必要な案内が届き、困った時にはすぐ相談できる状態</strong>をつくる。</p>
+  <div class="one-liner">「無人の宿」ではなく、「見えない接客が行き届いた宿」</div>
+  <h3 style="margin-top:8px">離島の一棟宿だからこそ、お客様が抱える不安</h3>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><p>「ちゃんと島まで辿り着けるか」</p></div>
+    <div class="card"><p>「フェリーや船便は大丈夫か」</p></div>
+    <div class="card"><p>「夜に困った時にどうすればよいか」</p></div>
+    <div class="card"><p>「誰にも会わずにチェックインできるのか」</p></div>
+    <div class="card"><p>「買い出しや食事はどうすればよいか」</p></div>
+    <div class="card" style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none"><p style="color:#fff;font-weight:700">→ 事前案内・現地導線・滞在中フォローで<br>先回りして解消する。</p></div>
+  </div>
+</section>
+
+<!-- 07 Four Principles -->
+<section class="slide">
+  <div class="num">07</div>
+  <span class="tag">基本方針</span>
+  <h2>運営で重視したい4つの方針。</h2>
+  <p class="lead">この4つが、セルフオペレーション全体の判断基準になります。</p>
+  <div class="principle"><div class="n">1</div><div class="body"><strong>連絡窓口を一本化する</strong><span>公式LINE または メール を基本に。ショートメッセージは電波が悪いため最後の手段。問い合わせ先が複数あると、緊急時にお客様が迷う。<strong>予約後〜チェックアウト後まで同じ窓口</strong>で案内・確認・問い合わせ対応を行う。</span></div></div>
+  <div class="principle"><div class="n">2</div><div class="body"><strong>伝えるタイミングを固定する</strong><span>情報量を増やすのではなく、送るタイミングを整理する。<strong>予約直後／3〜5日前／前日／当日朝／入室後／滞在中／チェックアウト前後</strong>。必要な瞬間に必要な情報だけを届けることで、お客様も宿側も運用が安定する。</span></div></div>
+  <div class="principle"><div class="n">3</div><div class="body"><strong>現地でお客様に判断させない</strong><span>「適宜ご対応ください」と委ねすぎない。「島に到着したら、まずフェリー乗り場で鍵をお受け取りください」のように、<strong>次に取るべき行動を明確に</strong>。迷わず動ける状態がセルフ運営の安心感を生む。</span></div></div>
+  <div class="principle"><div class="n">4</div><div class="body"><strong>節目では温度感のあるメッセージを入れる</strong><span>完全セルフに見えても、予約直後・到着前・入室後・チェックアウト後など節目では短くても温度感のある一言を。<em>「お気をつけてお越しください」「無事にご入室いただけましたでしょうか」</em>だけで放置感は消える。</span></div></div>
+</section>
+
+<!-- 08 Information Roles -->
+<section class="slide">
+  <div class="num">08</div>
+  <span class="tag">情報の役割分担</span>
+  <h2>3つの場面で、伝える情報を分ける。</h2>
+  <p class="lead">ハウスガイドは室内端末に整備済み。今後の課題は情報量を増やすことではなく、<strong>必要なタイミングで自然にその端末へ辿り着ける導線をつくる</strong>こと。</p>
+  <div class="grid g3">
+    <div class="role-box role-pre">
+      <span class="role-tag">事前メッセージ</span>
+      <div class="role-title">到着前の不安を消す</div>
+      <ul>
+        <li>島までのアクセス</li>
+        <li>船便・最終便</li>
+        <li>買い出しのタイミング</li>
+        <li>フェリー乗り場での鍵受け取り</li>
+        <li>宿までの行き方</li>
+        <li>緊急連絡先</li>
+      </ul>
+    </div>
+    <div class="role-box role-pier">
+      <span class="role-tag">フェリー乗り場</span>
+      <div class="role-title">チェックイン導線の起点</div>
+      <ul>
+        <li>鍵を受け取る場所</li>
+        <li>宿までの地図を同梱</li>
+        <li>到着後 → 室内端末への誘導</li>
+        <li>緊急連絡先（紙で再掲）</li>
+      </ul>
+      <p class="sub" style="margin-top:8px">島に着いたら<strong>まずフェリー乗り場へ</strong>、が動線の起点。</p>
+    </div>
+    <div class="role-box role-room">
+      <span class="role-tag">室内端末</span>
+      <div class="role-title">滞在中の迷いを消す</div>
+      <ul>
+        <li>Wi-Fi / 空調 / お風呂</li>
+        <li>キッチン / 設備の使い方</li>
+        <li>ゴミ・BBQ・サウナ</li>
+        <li>周辺案内 / FAQ</li>
+        <li>緊急時対応</li>
+        <li>チェックアウト方法</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Operation Flow -->
+<section class="slide">
+  <div class="num">09</div>
+  <span class="tag">予約 → チェックアウトの全体フロー</span>
+  <h2>タイミングを固定すると、運用が止まらない。</h2>
+  <p class="lead">7つのタッチポイントで、何を・どこで・どう伝えるかをテンプレ化します。</p>
+  <div class="flow">
+    <div class="box"><span class="when">Step 1</span>予約直後</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 2</span>3〜5日前</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 3</span>前日</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 4</span>当日朝</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 5</span>フェリー / 入室</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 6</span>滞在中</div>
+    <div class="arrow">›</div>
+    <div class="box"><span class="when">Step 7</span>チェックアウト</div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card accented">
+      <h3>各タッチポイントで決まること</h3>
+      <ul>
+        <li>誰が（吉岡さん／自動配信／現地表示）</li>
+        <li>何のチャネルで（LINE／メール／紙／室内端末）</li>
+        <li>どのテンプレで送るか</li>
+      </ul>
+    </div>
+    <div class="card accented2">
+      <h3>テンプレ化のメリット</h3>
+      <ul>
+        <li>引き継ぎコストが激減</li>
+        <li>抜け漏れによるクレームが減る</li>
+        <li>改善ポイントを蓄積しやすい</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Step1-2 -->
+<section class="slide">
+  <div class="num">10</div>
+  <span class="tag">Step 1–2</span>
+  <h2>予約直後 / 3〜5日前。</h2>
+  <p class="lead">最初は<strong>安心感</strong>と<strong>離島ならではの注意点</strong>を、その次は<strong>準備の起点</strong>を渡します。</p>
+  <div class="grid g2">
+    <div>
+      <h3>Step 1 — 予約直後</h3>
+      <p style="font-size:13px">お客様には「予約できた安心感」を、宿側は内部確認を済ませる。</p>
+      <div class="msg-card">
+        <div class="from">送付メッセージ例（LINE）</div>
+        <div class="body">ご予約ありがとうございます。
+
+離島の宿のため、ご出発前に必ずご確認いただきたい事項があります。島までのアクセス、船便、買い出し、鍵の受け取り方法、チェックイン方法については、事前案内にて順次お送りします。
+
+ご不明点があれば、このLINEへご連絡ください。</div>
+      </div>
+      <p class="sub" style="margin-top:8px"><strong>宿側の内部確認</strong>：予約チャネル / 人数 / 子ども・高齢者 / 到着予定 / 食事・BBQ・送迎 / 悪天候リスク</p>
+    </div>
+    <div>
+      <h3>Step 2 — 宿泊3〜5日前</h3>
+      <p style="font-size:13px">準備が始まるタイミング。<strong>注意喚起ではなく、親切な案内</strong>に。</p>
+      <div class="msg-card">
+        <div class="from">送付メッセージ例（LINE）</div>
+        <div class="body">ご宿泊が近づいてまいりました。離島の宿のため、以下の3点だけ事前にご確認ください。
+
+1. 島への交通手段と船便
+2. 乗船前のお買い物の要否
+3. 当日のご到着予定時刻
+
+ご到着後すぐにゆっくりお過ごしいただけるよう、必要なお買い物は乗船前に済ませていただくのがおすすめです。</div>
+      </div>
+      <p class="sub" style="margin-top:8px">「島には店が少ない」より<strong>「ゆっくり過ごすために」</strong>と伝える。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Step3 - day before -->
+<section class="slide">
+  <div class="num">11</div>
+  <span class="tag">Step 3 — 前日</span>
+  <h2>前日案内が、現地オペレーションの成否を決める。</h2>
+  <p class="lead">「明日はこの案内を見れば、島に着いて、鍵を受け取り、宿まで行ける」と思える状態をつくる。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>必ず伝える内容</h3>
+      <ul>
+        <li>港・船便</li>
+        <li>フェリー乗り場で鍵を受け取ること</li>
+        <li>鍵の受け取り場所（具体的に）</li>
+        <li>鍵と一緒に渡す宿までの地図</li>
+        <li>宿までの行き方 / Googleマップリンク</li>
+        <li>駐車場の有無</li>
+        <li>緊急連絡先 / 悪天候時の連絡ルール</li>
+        <li>到着後は<strong>室内端末を見る</strong>こと</li>
+      </ul>
+    </div>
+    <div>
+      <div class="msg-card">
+        <div class="from">前日メッセージ例（LINE）</div>
+        <div class="body">明日はお気をつけてお越しください。
+
+島にご到着後は、まずフェリー乗り場の指定場所にて鍵をお受け取りください。その際、宿までの地図も一緒にお渡しします。
+
+鍵を受け取りましたら、地図に沿って宿までお越しください。ご到着後は、室内のハウスガイド端末をご確認ください。Wi-Fi、設備の使い方、チェックアウト方法、困った時の連絡先をまとめています。
+
+悪天候等で船の運航に影響がある場合は、無理にご移動なさらず、まずこちらへご連絡ください。</div>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <div class="ci">▸</div>
+        <div class="ct">最後の<strong>「悪天候時はまず連絡」</strong>の一文だけで、欠航・遅延時の心理的負担が激減する。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Step4 - day of -->
+<section class="slide">
+  <div class="num">12</div>
+  <span class="tag">Step 4 — 当日朝</span>
+  <h2>当日朝は、最終リマインドだけ。</h2>
+  <p class="lead">長い説明は不要。「行ける・着ける・鍵を受け取れる・入れる」の再確認に絞る。</p>
+  <div class="grid g2">
+    <div>
+      <div class="msg-card">
+        <div class="from">当日朝メッセージ例（LINE）</div>
+        <div class="body">本日お待ちしております。
+
+島へのご移動前に、船便・お荷物・お買い物をご確認ください。島に到着されましたら、まずフェリー乗り場の指定場所で鍵をお受け取りください。鍵と一緒に宿までの地図をお渡しします。
+
+ご不明点があれば、このLINEへご連絡ください。</div>
+      </div>
+    </div>
+    <div class="card accented2">
+      <h3>宿側の当日朝チェックリスト</h3>
+      <ul>
+        <li>清掃完了 / 備品補充</li>
+        <li>鍵の準備 / 地図の準備</li>
+        <li>冷暖房 / 夜間照明 / 虫対策</li>
+        <li>ウェルカムメッセージ</li>
+        <li>室内端末の表示確認</li>
+        <li>緊急用品の配置</li>
+      </ul>
+      <p class="sub" style="margin-top:8px">離島の一棟宿は、<strong>到着後の最初の5分が勝負</strong>。鍵・道・室温・Wi-Fiが分からないと、即不満につながる。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 Step5a Pier -->
+<section class="slide">
+  <div class="num">13</div>
+  <span class="tag">Step 5a — フェリー乗り場</span>
+  <h2>受け取り場所を、絶対に曖昧にしない。</h2>
+  <p class="lead">フェリー乗り場をチェックイン導線の<strong>起点</strong>に。鍵と地図をセットで渡す。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>具体性が命 — 表記の例</h3>
+      <ul>
+        <li>「フェリーを降りて右手の〇〇前」</li>
+        <li>「待合所内の〇〇カウンター」</li>
+        <li>「〇〇と書かれた封筒をお受け取りください」</li>
+      </ul>
+      <p class="sub" style="margin-top:8px">「フェリー乗り場でお渡しします」だけでは弱い。<strong>場所・人・モノ</strong>を全部具体に。</p>
+    </div>
+    <div class="card accented2">
+      <h3>鍵と一緒に渡すセット</h3>
+      <ul>
+        <li>鍵</li>
+        <li>宿までの地図（現在地 / 宿 / 所要時間 / 曲がるポイント / 駐車場 / 連絡先）</li>
+        <li>緊急連絡先</li>
+        <li>到着後に室内端末を見る案内</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="ci">▸</div>
+    <div class="ct">紙面に<strong>「ご到着後は、室内のハウスガイド端末をまずご確認ください」</strong>の一文を必ず入れる。事前メッセージ → フェリー → 室内端末、の導線が一気通貫になる。</div>
+  </div>
+</section>
+
+<!-- 14 Step5b Arrival -->
+<section class="slide">
+  <div class="num">14</div>
+  <span class="tag">Step 5b — 宿到着・入室・フォロー</span>
+  <h2>到着 → 入室 → 5分以内に落ち着ける。</h2>
+  <p class="lead">理想の流れ：宿に到着 → 玄関で迷わない → 鍵で入室 → 室内端末の存在がすぐ分かる → 5分以内に落ち着ける。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>室内に置く案内（端末の近くに）</h3>
+      <div class="quote"><em>まずはこちらをご確認ください。</em><br>Wi-Fi、空調、お風呂、設備の使い方、チェックアウト方法、困った時の連絡先をまとめています。</div>
+      <p class="sub">情報を一冊に詰め込むのではなく、<strong>最初に見るべきものを明確に</strong>する。</p>
+    </div>
+    <div>
+      <h3>入室後30分〜1時間後のフォロー</h3>
+      <div class="msg-card">
+        <div class="from">入室後フォロー例（LINE）</div>
+        <div class="body">無事にご入室いただけましたでしょうか。
+
+室内にハウスガイド端末をご用意しております。Wi-Fi、空調、お風呂、困った時の連絡先などをまとめていますので、まずそちらをご確認ください。
+
+ご不明点があれば、このLINEにそのままご連絡ください。</div>
+      </div>
+      <p class="sub" style="margin-top:8px">目的は<strong>「ちゃんと見守られている」</strong>と感じてもらうこと。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 Step6 During Stay -->
+<section class="slide">
+  <div class="num">15</div>
+  <span class="tag">Step 6 — 滞在中</span>
+  <h2>滞在中は、3回で十分。</h2>
+  <p class="lead">多すぎると監視感、少なすぎると放置感。<strong>入室直後 / 夕方 / 前夜</strong>の3回がベース。</p>
+  <div class="grid g3">
+    <div class="card accented">
+      <h3>1回目 — 入室後30分〜1時間</h3>
+      <p>無事に入室できたか、設備で困っていないかの確認。</p>
+    </div>
+    <div class="card accented">
+      <h3>2回目 — 夕方</h3>
+      <p>夜間に入る前の困りごとチェック。</p>
+      <div class="quote" style="margin:10px 0 0">ご滞在中、何かお困りごとはありませんか。離島のため、夜間に対応できる内容が限られる場合があります。気になることがあれば、お早めにこのLINEへご連絡ください。</div>
+    </div>
+    <div class="card accented">
+      <h3>3回目 — チェックアウト前夜</h3>
+      <p>翌朝の退室方法を案内。次のスライド (16) で詳述。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="ci">▸</div>
+    <div class="ct">夜間の対応制約を<strong>事前に明示</strong>することで、夜中のクレームを大幅に減らせる。</div>
+  </div>
+</section>
+
+<!-- 16 Room terminal & FAQ -->
+<section class="slide">
+  <div class="num">16</div>
+  <span class="tag">室内端末 / FAQ</span>
+  <h2>室内端末は、項目を絞って短文で。</h2>
+  <p class="lead">各項目は長文ではなく、<strong>1項目1分以内</strong>で読める短文に。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>室内端末のトップ構成</h3>
+      <ul>
+        <li>はじめに</li>
+        <li>Wi-Fi</li>
+        <li>室内設備</li>
+        <li>キッチン</li>
+        <li>お風呂</li>
+        <li>BBQ・サウナ</li>
+        <li>周辺案内</li>
+        <li>よくある質問</li>
+        <li>緊急時</li>
+        <li>チェックアウト方法</li>
+      </ul>
+    </div>
+    <div class="card accented2">
+      <h3>FAQとしてテンプレ化すべき問い合わせ</h3>
+      <ul>
+        <li>場所がわからない / 鍵が開かない</li>
+        <li>エアコンの使い方</li>
+        <li>給湯器・お風呂の使い方</li>
+        <li>BBQ・サウナの使い方</li>
+        <li>虫が出た / Wi-Fi不調</li>
+        <li>ゴミの出し方</li>
+        <li>近くの店・食事情報</li>
+        <li>船便の確認</li>
+        <li>夜間の緊急連絡</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-line">問い合わせはパターン化できる。テンプレ化は引き継ぎ時の品質安定にも直結します。</div>
+</section>
+
+<!-- 17 Checkout -->
+<section class="slide">
+  <div class="num">17</div>
+  <span class="tag">Step 7 — チェックアウト</span>
+  <h2>前夜・当日・後の3点で完結させる。</h2>
+  <p class="lead">「整頓をお願いします」のような曖昧さを排し、<strong>具体動作</strong>と<strong>退室報告</strong>に落とす。</p>
+  <div class="grid g3">
+    <div>
+      <h3>前夜 — 翌朝の迷いをなくす</h3>
+      <div class="msg-card">
+        <div class="from">前夜メッセージ例</div>
+        <div class="body">明日のチェックアウトは10:00です。ご出発前に、以下をご確認ください。
+
+・エアコンOFF
+・施錠
+・ゴミの分別
+・LINEで退室連絡
+
+詳しいチェックアウト方法は、室内端末にもまとめています。</div>
+      </div>
+    </div>
+    <div>
+      <h3>当日 — 退室報告を簡単に</h3>
+      <div class="msg-card">
+        <div class="from">当日メッセージ例</div>
+        <div class="body">ご退室されましたら、このLINEへ「退室しました」とお送りください。
+
+このたびはご宿泊ありがとうございました。お気をつけてお帰りください。</div>
+      </div>
+      <p class="sub" style="margin-top:6px">宿側は<strong>清掃開始のタイミング</strong>を把握しやすくなる。</p>
+    </div>
+    <div>
+      <h3>チェックアウト後 — 再訪導線まで</h3>
+      <div class="msg-card">
+        <div class="from">事後メッセージ例</div>
+        <div class="body">このたびはご宿泊いただき、誠にありがとうございました。
+
+ご滞在を気に入っていただけましたら、ご感想をお寄せいただけると励みになります。忘れ物などがございましたら、このLINEへご連絡ください。
+
+またお越しいただける日を楽しみにしております。</div>
+      </div>
+      <p class="sub" style="margin-top:6px">レビュー依頼は<strong>押しつけ感を出さず自然に</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 Cautions -->
+<section class="slide">
+  <div class="num">18</div>
+  <span class="tag">運用の注意点</span>
+  <h2>無人化の落とし穴を、5つ避ける。</h2>
+  <p class="lead">セルフ運用が滑るのは、たいていこの5つのどこか。</p>
+  <div class="principle"><div class="n">1</div><div class="body"><strong>前日案内に情報を詰め込みすぎない</strong><span>必要なのは網羅性ではなく、<strong>その瞬間に必要な情報をすぐ見つけられること</strong>。</span></div></div>
+  <div class="principle"><div class="n">2</div><div class="body"><strong>鍵の受け取り場所を曖昧にしない</strong><span>どこで・誰から・どのように受け取るのか、<strong>場所・人・モノ</strong>を具体的に。</span></div></div>
+  <div class="principle"><div class="n">3</div><div class="body"><strong>室内端末を見てもらう導線をつくる</strong><span>端末に情報を入れても、見られなければ意味がない。<strong>前日／当日朝／入室後／現地表示</strong>で自然に誘導する。</span></div></div>
+  <div class="principle"><div class="n">4</div><div class="body"><strong>離島特有の不便を事前に隠さない</strong><span>買い出し / 船便 / 悪天候 / 夜間対応 / 虫・自然環境は、<strong>先回りして伝えた方がクレームになりにくい</strong>。</span></div></div>
+  <div class="principle"><div class="n">5</div><div class="body"><strong>無人化しすぎて温度感をなくさない</strong><span>セルフでも、節目に短いメッセージを入れることで安心感が出る。<em>「お気をつけて」「ありがとうございました」</em>の一言で印象は変わる。</span></div></div>
+</section>
+
+<!-- 19 To Decide -->
+<section class="slide">
+  <div class="num">19</div>
+  <span class="tag">本日決めたいこと</span>
+  <h2>今後決めるべきことリスト。</h2>
+  <p class="lead">このリストを潰せば、<strong>THERMでのテスト運用</strong>が走り出せます。</p>
+  <div class="grid g2">
+    <div class="card accented">
+      <h3>現地オペレーション</h3>
+      <ul>
+        <li>鍵の受け渡し場所</li>
+        <li>鍵を渡す担当者または設置方法</li>
+        <li>鍵と一緒に渡す地図の内容</li>
+        <li>地図のデザインと表記</li>
+        <li>緊急時の連絡ルール</li>
+        <li>悪天候・欠航時の対応方針</li>
+      </ul>
+    </div>
+    <div class="card accented2">
+      <h3>テンプレート / 端末</h3>
+      <ul>
+        <li>前日メッセージの定型文</li>
+        <li>当日朝メッセージの定型文</li>
+        <li>入室後フォローメッセージの定型文</li>
+        <li>室内端末のトップ画面構成</li>
+        <li>FAQテンプレート</li>
+        <li>チェックアウト時の退室報告方法</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="ci">▸</div>
+    <div class="ct">これらのテンプレ完成 = <strong>吉岡さんへの引き継ぎ資料</strong>がそのまま完成する。6月開始に向けて、本日中にできるだけ多くの項目を仮決めしたい。</div>
+  </div>
+</section>
+
+</div>
+
+<div class="side-arrow left" id="sidePrev">‹</div>
+<div class="side-arrow right" id="sideNext">›</div>
+
+<div class="nav">
+  <button id="prev">‹ Prev</button>
+  <div class="counter" id="counter">1 / 19</div>
+  <button id="next">Next ›</button>
+</div>
+
+<div class="help-overlay" id="help">
+  <div class="help-card">
+    <h3>キーボードで操作できます</h3>
+    <div class="keys">
+      <kbd>←</kbd><kbd>→</kbd><kbd>Space</kbd>
+    </div>
+    <p style="font-size:13px;color:var(--sub)">スワイプ・クリック・矢印キーで移動。Home/End で最初と最後。</p>
+    <button id="helpclose">はじめる</button>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const sidePrev = document.getElementById('sidePrev');
+  const sideNext = document.getElementById('sideNext');
+  let idx = 0;
+  function show(n){
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s,i)=>s.classList.toggle('active', i===idx));
+    counter.textContent = (idx+1) + ' / ' + slides.length;
+    progress.style.width = ((idx+1)/slides.length*100) + '%';
+    sidePrev.toggleAttribute('disabled', idx===0);
+    sideNext.toggleAttribute('disabled', idx===slides.length-1);
+    location.hash = idx+1;
+  }
+  document.getElementById('prev').onclick = ()=>show(idx-1);
+  document.getElementById('next').onclick = ()=>show(idx+1);
+  sidePrev.onclick = ()=>show(idx-1);
+  sideNext.onclick = ()=>show(idx+1);
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(idx+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1)}
+    if(e.key==='Home') show(0);
+    if(e.key==='End') show(slides.length-1);
+    if(e.key==='Escape') document.getElementById('help').classList.remove('show');
+  });
+
+  let tx=null;
+  document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+  document.addEventListener('touchend',e=>{
+    if(tx===null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx)>50) show(idx + (dx<0?1:-1));
+    tx=null;
+  });
+
+  const h = parseInt(location.hash.replace('#',''));
+  if(!isNaN(h) && h>=1 && h<=slides.length) show(h-1);
+  else show(0);
+
+  const help = document.getElementById('help');
+  if(!localStorage.getItem('pitch-help-seen')){
+    setTimeout(()=>help.classList.add('show'), 400);
+  }
+  document.getElementById('helpclose').onclick = ()=>{
+    help.classList.remove('show');
+    localStorage.setItem('pitch-help-seen','1');
+  };
+  help.onclick = e=>{ if(e.target===help){ help.classList.remove('show'); localStorage.setItem('pitch-help-seen','1'); } };
+</script>
+
+</body>
+</html>
